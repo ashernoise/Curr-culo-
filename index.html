@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gabriel Olimpio | Especialista em TI</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --deep-blue: #0a192f;
+            --light-blue: #112240;
+            --accent-blue: #0077ff;
+            --text-main: #1a202c;
+            --text-secondary: #4a5568;
+            --white: #ffffff;
+            --bg-light: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden; /* Evita scroll horizontal no mobile */
+        }
+
+        /* --- HEADER RESPONSIVO --- */
+        .hero {
+            padding: 40px 10%;
+            background: linear-gradient(135deg, var(--deep-blue) 0%, var(--light-blue) 100%);
+            color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .hero-text h1 {
+            font-size: 2rem;
+            letter-spacing: -1px;
+        }
+
+        .hero-text p {
+            font-size: 1rem;
+            color: var(--accent-blue);
+            font-weight: 500;
+        }
+
+        .contact-grid {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .contact-btn {
+            padding: 8px 16px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 6px;
+            color: var(--white);
+            text-decoration: none;
+            transition: 0.3s;
+            background: rgba(255, 255, 255, 0.05);
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* --- SEÇÕES --- */
+        section {
+            padding: 50px 10%;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--deep-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-title::after {
+            content: "";
+            height: 1px;
+            background: #cbd5e1;
+            flex-grow: 1;
+        }
+
+        .about-content {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            border-left: 4px solid var(--accent-blue);
+            padding-left: 20px;
+            text-align: justify;
+        }
+
+        /* --- GRID DE EXPERIÊNCIA --- */
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #edf2f7;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .card h3 { font-size: 1.05rem; margin-top: 5px; }
+        .card .company { color: var(--accent-blue); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; }
+        .card ul { list-style: none; margin-top: 15px; }
+        .card li { margin-bottom: 6px; font-size: 0.9rem; color: var(--text-secondary); position: relative; padding-left: 15px; }
+        .card li::before { content: "•"; position: absolute; left: 0; color: var(--accent-blue); }
+
+        /* --- SKILLS & EDU --- */
+        .dark-section {
+            background-color: var(--deep-blue);
+            color: var(--white);
+        }
+
+        .dark-section .section-title { color: var(--white); }
+
+        .skills-wrapper {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background: rgba(0, 119, 255, 0.15);
+            color: #60a5fa;
+            padding: 5px 12px;
+            margin: 0 5px 8px 0;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid rgba(0, 119, 255, 0.2);
+        }
+
+        .edu-item { margin-bottom: 15px; }
+        .edu-item strong { display: block; font-size: 0.95rem; }
+        .edu-item span { color: #8892b0; font-size: 0.85rem; }
+
+        /* --- MEDIA QUERIES (A MÁGICA DO MOBILE) --- */
+        @media (max-width: 768px) {
+            section {
+                padding: 40px 6%; /* Reduz o padding lateral no celular */
+            }
+
+            .hero {
+                padding: 40px 6%;
+                text-align: center;
+                justify-content: center;
+            }
+
+            .hero-text {
+                width: 100%;
+            }
+
+            .contact-grid {
+                justify-content: center;
+                width: 100%;
+            }
+
+            .skills-wrapper {
+                grid-template-columns: 1fr; /* Transforma 2 colunas em 1 */
+                gap: 30px;
+            }
+
+            .section-title {
+                font-size: 1.1rem;
+            }
+
+            .about-content {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-text">
+            <h1>Gabriel Olimpio</h1>
+            <p>Analista de Suporte / Redes</p>
+        </div>
+        <div class="contact-grid">
+            <a href="mailto:gabriel.sousaolimpio@gmail.com" class="contact-btn"><i class="fas fa-envelope"></i> Email</a>
+            <a href="tel:11942462798" class="contact-btn"><i class="fas fa-phone"></i> 11-942462798</a>
+        </div>
+    </header>
+
+    <section>
+        <h2 class="section-title">Resumo Profissional</h2>
+        <div class="about-content">
+            Analista de Suporte com 8 anos de experiência em gestão, configuração e manutenção de hardware, software e infraestrutura. Conhecimento em gestão de licenças (O365, Azure, AD) e ambientes Windows Server. Conhecimentos em redes (TCP/IP, DHCP, VPN, DNS), ITIL e gestão de chamados via ServiceNow, Jira e SensrIT. Atuação focada em análise de dados (Excel, SQL, Python) e aplicação de IA no negócio.
+        </div>
+    </section>
+
+    <section style="background-color: #f8fafc;">
+        <h2 class="section-title">Trajetória Profissional</h2>
+        <div class="experience-grid">
+            <div class="card">
+                <span class="company">Stefanini</span>
+                <h3>Analista de Suporte</h3>
+                <small>07/2025 – ATUAL</small>
+                <ul>
+                    <li>Suporte local e gestão de sistema interno da unidade.</li>
+                    <li>Administração de usuários, permissões e ativos.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <span class="company">act Digital</span>
+                <h3>Analista de Redes</h3>
+                <small>09/2024 – 04/2025</small>
+                <ul>
+                    <li>Foco em tecnologias de redes e telecomunicações.</li>
+                    <li>Suporte em Forti, Cisco, VPN, DNS e DHCP.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <span class="company">Tivit</span>
+                <h3>Técnico de Suporte</h3>
+                <small>07/2019 – 02/2024</small>
+                <ul>
+                    <li>Atuação como Team Leader e N2.</li>
+                    <li>Gestão de O365, Azure e Windows Server.</li>
+                    <li>Suporte VIP e monitoria com Zabbix.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="dark-section">
+        <div class="skills-wrapper">
+            <div>
+                <h2 class="section-title">Habilidades & Idiomas</h2>
+                <div style="margin-bottom: 20px;">
+                    <span class="skill-tag">Office 365</span>
+                    <span class="skill-tag">Azure & AD</span>
+                    <span class="skill-tag">ServiceNow</span>
+                    <span class="skill-tag">Jira</span>
+                    <span class="skill-tag">Redes (TCP/IP)</span>
+                    <span class="skill-tag">SQL & Python</span>
+                    <span class="skill-tag">IA Aplicada</span>
+                    <span class="skill-tag">Zabbix</span>
+                </div>
+                <p style="font-size: 0.9rem; color: #8892b0;">
+                    Português (Nativo) | Inglês (Intermediário)
+                </p>
+            </div>
+            <div>
+                <h2 class="section-title">Formação</h2>
+                <div class="edu-item">
+                    <strong>FATEC | Gestão de TI</strong>
+                    <span>Conclusão em 07/2027</span>
+                </div>
+                <div class="edu-item">
+                    <strong>ETEC | Desenvolvimento de Sistemas</strong>
+                    <span>2016 – 2017</span>
+                </div>
+                <div class="edu-item">
+                    <strong>SENAC SP | Serviços Administrativos</strong>
+                    <span>2014 – 2015</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 30px; background: #0a192f; color: #5a6c7d; font-size: 0.75rem;">
+        &copy; 2026 Gabriel Olimpio. Criado com Design Responsivo.
+    </footer>
+
+</body>
+</html>
